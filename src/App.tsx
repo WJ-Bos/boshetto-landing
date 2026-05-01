@@ -518,10 +518,9 @@ function Footer() {
           <div className="foot-col">
             <h4>Legal</h4>
             <ul>
-              <li><a href="#">Terms</a></li>
-              <li><a href="#">Privacy</a></li>
-              <li><a href="#">Acceptable use</a></li>
-              <li><a href="#">DMCA</a></li>
+              <li><a href="#/terms">Terms of Service</a></li>
+              <li><a href="#/privacy">Privacy Policy</a></li>
+              <li><a href="#/refunds">Refund Policy</a></li>
             </ul>
           </div>
         </div>
@@ -534,7 +533,217 @@ function Footer() {
   );
 }
 
+function useHashRoute() {
+  const [hash, setHash] = useState(typeof window !== 'undefined' ? window.location.hash : '');
+  useEffect(() => {
+    const onChange = () => {
+      setHash(window.location.hash);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+  return hash;
+}
+
+const LAST_UPDATED = 'May 2, 2026';
+
+function Legal({ kind }: { kind: 'terms' | 'privacy' | 'refunds' }) {
+  const titles = {
+    terms: 'Terms of Service',
+    privacy: 'Privacy Policy',
+    refunds: 'Refund Policy',
+  };
+  return (
+    <section className="section legal">
+      <div className="wrap legal-wrap">
+        <a className="legal-back" href="#top" onClick={() => { window.location.hash = ''; }}>← Back to home</a>
+        <div className="eyebrow">Legal</div>
+        <h1>{titles[kind]}</h1>
+        <p className="legal-meta">Last updated · <span className="num">{LAST_UPDATED}</span></p>
+
+        {kind === 'terms' && <TermsBody />}
+        {kind === 'privacy' && <PrivacyBody />}
+        {kind === 'refunds' && <RefundsBody />}
+
+        <div className="legal-foot">
+          <p>Questions? Email <a href="mailto:hello@boshetto.com">hello@boshetto.com</a>.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TermsBody() {
+  return (
+    <div className="legal-body">
+      <h2>1. Who we are</h2>
+      <p>Boshetto ("we", "us", "our") provides an interactive music theory learning environment at boshetto.com and app.boshetto.com (the "Service"). By creating an account or using the Service, you agree to these Terms of Service ("Terms"). If you don't agree, don't use the Service.</p>
+
+      <h2>2. Eligibility and accounts</h2>
+      <p>You must be at least 13 years old to use the Service. If you're between 13 and the age of majority in your jurisdiction, you confirm a parent or guardian has reviewed these Terms with you. You're responsible for keeping your login credentials secure and for everything that happens under your account.</p>
+
+      <h2>3. Subscriptions and billing</h2>
+      <ul>
+        <li>Paid plans (Learn, Tool, All Access) are billed monthly in advance at the price shown at checkout.</li>
+        <li>Subscriptions renew automatically until you cancel. You can cancel at any time from your account settings; cancellation takes effect at the end of the current billing period.</li>
+        <li>Prices may change. We'll give you notice before any change affects your subscription.</li>
+        <li>All payments are non-refundable. See our <a href="#/refunds">Refund Policy</a>.</li>
+      </ul>
+
+      <h2>4. Free tier</h2>
+      <p>The free tier is offered as-is and may change, shrink, or be discontinued at any time. We'll try to be reasonable about it.</p>
+
+      <h2>5. Acceptable use</h2>
+      <p>Don't do things that would make a normal person uncomfortable. Specifically: don't break the law, don't try to break the Service, don't scrape or republish our lessons or tools, don't share your account, don't upload anything that infringes someone else's rights, and don't use the Service to harass anyone. We may suspend or terminate accounts that ignore this.</p>
+
+      <h2>6. Your content</h2>
+      <p>You keep ownership of anything you create inside the Service (saved progressions, grooves, custom tunings, notes). You grant us a limited license to store and display it back to you so the Service can function. We don't claim ownership and we don't sell it.</p>
+
+      <h2>7. Our content</h2>
+      <p>The lessons, curriculum, code, design, illustrations, and trademarks are ours (or licensed to us). You can use them inside the Service for personal learning. You can't redistribute, resell, train models on, or build a competing product from them.</p>
+
+      <h2>8. Third-party content</h2>
+      <p>Some features integrate third-party content (for example, tabs powered by Songsterr). That content is governed by the third party's own terms and may change or disappear without notice.</p>
+
+      <h2>9. Changes to the Service</h2>
+      <p>We're actively building. Features will be added, changed, renamed, or retired. Where a change materially reduces what you're paying for, we'll tell you.</p>
+
+      <h2>10. Termination</h2>
+      <p>You can stop using the Service and delete your account at any time. We can suspend or terminate accounts that violate these Terms, abuse the Service, or create legal risk for us. If we terminate your account without cause mid-cycle, we'll refund the unused portion of that cycle.</p>
+
+      <h2>11. Disclaimers</h2>
+      <p>The Service is provided "as is" and "as available", without warranties of any kind, express or implied. We don't guarantee uninterrupted access, error-free operation, or that the Service will make you a better musician (though we hope so).</p>
+
+      <h2>12. Limitation of liability</h2>
+      <p>To the maximum extent allowed by law, Boshetto's total liability for any claim arising out of or related to the Service is limited to the amount you paid us in the twelve months before the claim. We're not liable for indirect, incidental, or consequential damages.</p>
+
+      <h2>13. Governing law</h2>
+      <p>These Terms are governed by the laws of the jurisdiction in which Boshetto is established, without regard to conflict-of-laws rules. Disputes will be resolved in the competent courts of that jurisdiction.</p>
+
+      <h2>14. Changes to these Terms</h2>
+      <p>We may update these Terms from time to time. If a change is material, we'll let you know via email or in-app notice before it takes effect. Continued use after the effective date means you accept the updated Terms.</p>
+
+      <h2>15. Contact</h2>
+      <p>For anything legal, write to <a href="mailto:hello@boshetto.com">hello@boshetto.com</a>.</p>
+    </div>
+  );
+}
+
+function PrivacyBody() {
+  return (
+    <div className="legal-body">
+      <h2>1. The short version</h2>
+      <p>We collect what we need to run the Service, and nothing we don't. We don't sell your data. We don't run ad networks on you. Your practice progress is yours.</p>
+
+      <h2>2. What we collect</h2>
+      <ul>
+        <li><strong>Account data</strong> — email, password (hashed), display name.</li>
+        <li><strong>Usage data</strong> — which lessons you opened, drill scores, spaced-repetition state, saved chord progressions and grooves, custom tunings.</li>
+        <li><strong>Billing data</strong> — handled by our payment processor. We see plan, status, and the last four digits of your card. We never see the full card number.</li>
+        <li><strong>Technical data</strong> — IP address, browser, device type, basic logs. Used for security and debugging.</li>
+        <li><strong>Audio input</strong> — when you use the tuner or ear-training tools, microphone audio is processed in your browser. It is not uploaded to us.</li>
+      </ul>
+
+      <h2>3. How we use it</h2>
+      <ul>
+        <li>To run the Service: show you your lessons, sync progress, remember your saves.</li>
+        <li>To bill you and prevent fraud.</li>
+        <li>To make the product better: aggregate, anonymized usage patterns help us see which lessons land and which don't.</li>
+        <li>To contact you about your account or critical changes.</li>
+      </ul>
+
+      <h2>4. What we don't do</h2>
+      <ul>
+        <li>We don't sell your personal data.</li>
+        <li>We don't share it with advertisers or data brokers.</li>
+        <li>We don't run third-party ad pixels on the Service.</li>
+        <li>We don't train AI models on your private content.</li>
+      </ul>
+
+      <h2>5. Who we share it with</h2>
+      <p>Only with service providers we need to run the Service — payment processing, hosting, transactional email, error monitoring. They're bound by contract to use your data only to provide their service to us.</p>
+
+      <h2>6. Cookies</h2>
+      <p>We use a small number of first-party cookies to keep you logged in and remember your preferences. We use lightweight, privacy-respecting analytics to understand aggregate usage. No cross-site tracking.</p>
+
+      <h2>7. Data retention</h2>
+      <p>We keep your data for as long as your account is active. If you delete your account, we delete your personal data within 30 days, except where we're legally required to retain it (for example, billing records).</p>
+
+      <h2>8. Your rights</h2>
+      <p>Depending on where you live, you may have the right to access, correct, export, or delete your personal data, and to object to certain processing. To exercise any of these, email <a href="mailto:hello@boshetto.com">hello@boshetto.com</a> from the address on your account.</p>
+
+      <h2>9. Children</h2>
+      <p>The Service is not directed at children under 13. If you believe a child under 13 has given us personal data, contact us and we'll delete it.</p>
+
+      <h2>10. International transfers</h2>
+      <p>Your data may be processed in countries other than your own. Where required, we use standard contractual clauses or equivalent safeguards.</p>
+
+      <h2>11. Security</h2>
+      <p>We use industry-standard measures — encrypted transport, hashed passwords, scoped access — to protect your data. No system is perfect; if we ever discover a breach affecting you, we'll tell you promptly.</p>
+
+      <h2>12. Changes</h2>
+      <p>We may update this policy. Material changes will be announced before they take effect.</p>
+
+      <h2>13. Contact</h2>
+      <p>Privacy questions: <a href="mailto:hello@boshetto.com">hello@boshetto.com</a>.</p>
+    </div>
+  );
+}
+
+function RefundsBody() {
+  return (
+    <div className="legal-body">
+      <h2>The short version</h2>
+      <p><strong>All payments to Boshetto are non-refundable.</strong> Please use the free tier to make sure the Service is right for you before subscribing.</p>
+
+      <h2>Why</h2>
+      <p>The free tier exists specifically so you can try Boshetto before paying. It includes the chord library, two Tier 0 lessons, and the interactive fretboard — enough to know whether you like how the product feels. Once you've decided to subscribe, you've already had the chance to evaluate it, so we don't process refunds for change-of-mind, partial-month use, forgotten cancellations, accidental renewals, or unused features.</p>
+
+      <h2>Cancel anytime</h2>
+      <p>You can cancel your subscription at any time from your account settings. Cancellation stops the next renewal — you keep access for the rest of the current billing period, and you won't be charged again.</p>
+
+      <h2>The narrow exceptions</h2>
+      <p>We will issue a refund only in these specific cases:</p>
+      <ul>
+        <li><strong>Duplicate or unauthorized charge</strong> caused by a billing error on our end.</li>
+        <li><strong>Service-side failure</strong> where the Service was materially unavailable for an extended period during a billing cycle and we're unable to resolve it.</li>
+        <li><strong>Statutory rights</strong> in jurisdictions where consumer law requires a refund (for example, certain EU/UK statutory rights for digital services). Where the law requires it, we follow the law.</li>
+      </ul>
+
+      <h2>Chargebacks</h2>
+      <p>If you have a billing issue, please email us first — we can almost always resolve it faster than your bank can. Initiating a chargeback before contacting us may result in your account being suspended pending review.</p>
+
+      <h2>How to ask</h2>
+      <p>For billing questions or to claim one of the exceptions above, email <a href="mailto:hello@boshetto.com">hello@boshetto.com</a> from the address on your account, with the date of the charge and a short description of the issue.</p>
+    </div>
+  );
+}
+
+function parseRoute(hash: string): 'terms' | 'privacy' | 'refunds' | null {
+  const h = hash.replace(/^#\/?/, '').toLowerCase();
+  if (h === 'terms') return 'terms';
+  if (h === 'privacy') return 'privacy';
+  if (h === 'refunds') return 'refunds';
+  return null;
+}
+
 export default function App() {
+  const hash = useHashRoute();
+  const route = parseRoute(hash);
+
+  if (route) {
+    return (
+      <>
+        <Nav />
+        <main id="top">
+          <Legal kind={route} />
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
   return (
     <>
       <Nav />
